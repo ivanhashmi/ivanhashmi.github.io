@@ -378,6 +378,18 @@ html {
   text-shadow: 0 1px 4px rgba(28, 16, 24, 0.95);
 }
 
+/* Roman Legionary guards standing in front of each gate */
+.gate-soldier {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  transform-origin: bottom center;
+}
+.arch-gate:hover .gate-soldier,
+.arch-gate[aria-pressed="true"] .gate-soldier,
+.arch-gate.is-triumph .gate-soldier {
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 0 6px rgba(212, 168, 75, 0.55));
+}
+
 /* Arena bounce on project switch */
 .arena-bounce {
   animation: arenaPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);

@@ -199,36 +199,70 @@ export function HeroSection() {
           <HeroTorch />
         </div>
 
-        {/* Hero Copy */}
-        <div className="flex-1 min-w-0 relative">
-          <h1
-            id="hero-headline"
-            className="font-display text-display-xl-mobile md:text-display-xl text-travertine-stone uppercase hero-relief text-balance mb-gutter-md md:mb-gutter-lg"
-          >
-            {WORD_TOKENS.map(({ word, start }, wIdx) => (
-              <span key={`${word}-${start}`}>
-                <span className="inline-block whitespace-nowrap">
-                  {word.split("").map((char, cIdx) => (
-                    <span
-                      key={`${start}-${cIdx}`}
-                      className="chisel-letter"
-                      style={{
-                        animationDelay: `${(start + cIdx) * 0.022 + 0.35}s`,
-                      }}
-                    >
-                      {char}
-                    </span>
-                  ))}
+        {/* Hero Copy & Resume CTA */}
+        <div className="flex-1 min-w-0 relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+          <div className="flex-1 min-w-0">
+            <h1
+              id="hero-headline"
+              className="font-display text-display-xl-mobile md:text-display-xl text-travertine-stone uppercase hero-relief text-balance mb-gutter-md md:mb-gutter-lg"
+            >
+              {WORD_TOKENS.map(({ word, start }, wIdx) => (
+                <span key={`${word}-${start}`}>
+                  <span className="inline-block whitespace-nowrap">
+                    {word.split("").map((char, cIdx) => (
+                      <span
+                        key={`${start}-${cIdx}`}
+                        className="chisel-letter"
+                        style={{
+                          animationDelay: `${(start + cIdx) * 0.022 + 0.35}s`,
+                        }}
+                      >
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                  {wIdx < WORD_TOKENS.length - 1 ? " " : null}
                 </span>
-                {wIdx < WORD_TOKENS.length - 1 ? " " : null}
-              </span>
-            ))}
-          </h1>
+              ))}
+            </h1>
 
-          <p className="font-body text-body-md md:text-body-lg italic text-muted max-w-prose text-pretty">
-            Electrical Engineering student building full-stack &amp; AI-powered
-            web applications and bridging software with ESP8266 IoT hardware.
-          </p>
+            <p className="font-body text-body-md md:text-body-lg italic text-muted max-w-prose text-pretty">
+              Electrical Engineering student building full-stack &amp; AI-powered
+              web applications and bridging software with ESP8266 IoT hardware.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap lg:flex-col items-stretch gap-gutter-sm shrink-0">
+            <a
+              href="/Ivan_Ahmad_Hashmi_Resume.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="playful-btn inline-flex items-center justify-center gap-gutter-sm font-label text-label-md text-wine-black bg-laurel-gold border-2 border-laurel-gold rounded-chisel px-gutter-lg py-gutter-sm uppercase hover:bg-torch-glow hover:border-torch-glow whitespace-nowrap"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4 fill-current shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11Z" />
+              </svg>
+              <span>View Resume</span>
+            </a>
+            <a
+              href="/Ivan_Ahmad_Hashmi_Resume.pdf"
+              download="Ivan_Ahmad_Hashmi_Resume.pdf"
+              className="playful-btn inline-flex items-center justify-center gap-gutter-sm font-label text-label-md text-laurel-gold bg-wine-black/80 border border-laurel-gold rounded-chisel px-gutter-lg py-gutter-sm uppercase hover:bg-imperial-purple whitespace-nowrap"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4 fill-current shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M12 16l-5-5h3V4h4v7h3l-5 5Zm-7 4v-2h14v2H5Z" />
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
 
         {/* Desktop Right Torch */}

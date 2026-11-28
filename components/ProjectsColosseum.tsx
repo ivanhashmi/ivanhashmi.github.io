@@ -210,8 +210,83 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
                     <span className="arch-keystone font-label text-label-sm px-gutter-sm py-gutter-xs mb-gutter-xs border border-mortar-light bg-wine-black text-laurel-gold transition-all duration-torch-glow">
                       {proj.gateNumber}
                     </span>
-                    <div className="arch-portal w-full h-28 md:h-36 border-t-2 border-x-2 border-mortar-light flex flex-col items-center justify-center px-gutter-xs text-center">
+                    <div className="arch-portal w-full h-36 md:h-44 border-t-2 border-x-2 border-mortar-light flex flex-col items-center justify-center px-gutter-xs text-center">
                       <div className="wooden-gate" aria-hidden="true" />
+                      <svg
+                        className="gate-soldier absolute bottom-0 left-1.5 z-20 w-7 h-11 md:w-8 md:h-12 pointer-events-none"
+                        viewBox="0 0 36 54"
+                        aria-hidden="true"
+                      >
+                        <line
+                          x1="30"
+                          y1="4"
+                          x2="30"
+                          y2="52"
+                          stroke="#d8c8a6"
+                          strokeWidth="1.8"
+                        />
+                        <polygon points="30,0 27.5,7 32.5,7" fill="#d4a84b" />
+                        <path
+                          d="M11 8 Q18 2 25 8 L23 12 L13 12 Z"
+                          fill="#d98a3c"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <path
+                          d="M12 12 C12 8 24 8 24 12 L25 18 L11 18 Z"
+                          fill="#d4a84b"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <rect x="14" y="18" width="8" height="4" fill="#d8c8a6" />
+                        <rect
+                          x="11"
+                          y="22"
+                          width="14"
+                          height="16"
+                          fill="#d4a84b"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x="12"
+                          y="38"
+                          width="12"
+                          height="5"
+                          fill="#9b327a"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x="13"
+                          y="43"
+                          width="4"
+                          height="9"
+                          fill="#d8c8a6"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x="19"
+                          y="43"
+                          width="4"
+                          height="9"
+                          fill="#d8c8a6"
+                          stroke="#1c1018"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x="4"
+                          y="21"
+                          width="13"
+                          height="22"
+                          rx="1"
+                          fill="#4a1a3a"
+                          stroke="#d4a84b"
+                          strokeWidth="1.5"
+                        />
+                        <circle cx="10.5" cy="32" r="2.5" fill="#d4a84b" />
+                      </svg>
                       <span className="arch-gate-title relative z-10 font-label text-label-sm text-laurel-gold uppercase leading-tight">
                         {proj.shortTitle}
                       </span>
