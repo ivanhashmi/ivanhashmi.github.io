@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Colosseum3DViewer } from "@/components/Colosseum3DViewer";
 import { HYPOGEUM_SECRET, PROJECTS } from "@/data/portfolio";
 import {
   prefersReducedMotion,
@@ -604,9 +603,6 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
             </div>
           </div>
         </article>
-
-        {/* COLOSSEUM 3D INTERACTIVE VIEWER */}
-        <Colosseum3DViewer />
       </div>
     </section>
   );
