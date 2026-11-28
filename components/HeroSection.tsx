@@ -232,7 +232,7 @@ export function HeroSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap lg:flex-col items-stretch gap-gutter-sm shrink-0">
+          <div className="flex flex-wrap items-center shrink-0">
             <a
               href="/Ivan_Ahmad_Hashmi_Resume.pdf"
               target="_blank"
@@ -247,20 +247,6 @@ export function HeroSection() {
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11Z" />
               </svg>
               <span>View Resume</span>
-            </a>
-            <a
-              href="/Ivan_Ahmad_Hashmi_Resume.pdf"
-              download="Ivan_Ahmad_Hashmi_Resume.pdf"
-              className="playful-btn inline-flex items-center justify-center gap-gutter-sm font-label text-label-md text-laurel-gold bg-wine-black/80 border border-laurel-gold rounded-chisel px-gutter-lg py-gutter-sm uppercase hover:bg-imperial-purple whitespace-nowrap"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4 fill-current shrink-0"
-                aria-hidden="true"
-              >
-                <path d="M12 16l-5-5h3V4h4v7h3l-5 5Zm-7 4v-2h14v2H5Z" />
-              </svg>
-              <span>Download PDF</span>
             </a>
           </div>
         </div>

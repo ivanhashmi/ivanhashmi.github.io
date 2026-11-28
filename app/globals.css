@@ -300,6 +300,33 @@ html {
   100% { opacity: 1; transform: translateY(0) scaleY(1); }
 }
 
+/* Curved amphitheatre cylindrical shading & ruined stone edge */
+.colosseum-curve-shade {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(28, 16, 24, 0.34) 0%,
+      rgba(28, 16, 24, 0.08) 20%,
+      rgba(255, 239, 214, 0.14) 50%,
+      rgba(28, 16, 24, 0.08) 80%,
+      rgba(28, 16, 24, 0.36) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(131, 118, 88, 0.28) 23px,
+      rgba(131, 118, 88, 0.28) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 47px,
+      rgba(131, 118, 88, 0.16) 47px,
+      rgba(131, 118, 88, 0.16) 48px
+    );
+}
+
 /* Semicircular Roman archway silhouette */
 .arch-portal {
   position: relative;

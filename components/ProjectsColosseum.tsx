@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Colosseum3DViewer } from "@/components/Colosseum3DViewer";
 import { HYPOGEUM_SECRET, PROJECTS } from "@/data/portfolio";
 import {
   prefersReducedMotion,
@@ -13,18 +14,6 @@ interface ProjectsColosseumProps {
   triumphActive: boolean;
 }
 
-const CROWD_SLOTS = Array.from({ length: 12 }, (_, idx) => ({
-  id: idx,
-  headFill: idx % 2 === 0 ? "#d4a84b" : "#d8c8a6",
-  bodyFill: idx % 2 === 0 ? "#d8c8a6" : "#d4a84b",
-  desktopOnly: idx >= 6,
-}));
-
-const MIDDLE_ARCHES = Array.from({ length: 12 }, (_, idx) => ({
-  id: idx,
-  desktopOnly: idx >= 6,
-}));
-
 export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [secretUnlocked, setSecretUnlocked] = useState(false);
@@ -35,8 +24,6 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
   const [arenaShakeKey, setArenaShakeKey] = useState(0);
 
   const facadeRef = useRef<HTMLDivElement>(null);
-  const crowdTierRef = useRef<HTMLDivElement>(null);
-  const crowdFigureRefs = useRef<(SVGSVGElement | null)[]>([]);
   const verdictUpRef = useRef<HTMLButtonElement>(null);
 
   const activeProject = secretUnlocked ? HYPOGEUM_SECRET : PROJECTS[selectedIndex];
@@ -44,8 +31,8 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
   useEffect(() => {
     const facade = facadeRef.current;
     if (!facade || typeof IntersectionObserver === "undefined") {
-      setIsBuilding(true);
-      return;
+      const raf = requestAnimationFrame(() => setIsBuilding(true));
+      return () => cancelAnimationFrame(raf);
     }
 
     const observer = new IntersectionObserver(
@@ -88,29 +75,6 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
     }
   };
 
-  const handleCrowdMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion()) return;
-    crowdFigureRefs.current.forEach((fig) => {
-      if (!fig) return;
-      const r = fig.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 140) {
-        const lift = -Math.round((1 - dist / 140) * 6);
-        fig.style.transform = `translateY(${lift}px)`;
-      } else {
-        fig.style.transform = "translateY(0)";
-      }
-    });
-  };
-
-  const handleCrowdMouseLeave = () => {
-    crowdFigureRefs.current.forEach((fig) => {
-      if (fig) fig.style.transform = "translateY(0)";
-    });
-  };
-
   const handleUnlockSecret = () => {
     setSecretUnlocked(true);
     setVerdictStatus("");
@@ -133,67 +97,288 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
           </h2>
         </div>
 
-        {/* COLOSSEUM FACADE (3 STACKED TIERS) */}
+        {/* COLOSSEUM FACADE (Curved elliptical perspective SVG + 4 guarded ground gates) */}
         <div
           ref={facadeRef}
           id="colosseum-facade"
-          className={`colosseum-facade stone-masonry border-2 border-laurel-gold rounded-none overflow-hidden ${
-            isBuilding ? "is-building" : ""
-          }`}
+          className={`colosseum-facade relative ${isBuilding ? "is-building" : ""}`}
         >
-          {/* Crowning Cornice */}
-          <div className="build-top-tier h-2 md:h-3 bg-stone-mid border-b border-mortar-light" />
-
-          {/* TOP TIER: Attic windows with silhouetted crowd figures */}
+          {/* Curved 4-tier Colosseum upper silhouette with punched-out sky arches & diagonal break */}
           <div
-            ref={crowdTierRef}
             id="crowd-tier"
-            onMouseMove={handleCrowdMouseMove}
-            onMouseLeave={handleCrowdMouseLeave}
-            className={`build-top-tier px-gutter-sm md:px-gutter-md py-gutter-xs md:py-gutter-sm border-b-2 border-laurel-gold ${
+            className={`build-top-tier relative w-full overflow-hidden -mb-1 ${
               crowdCheer ? "crowd-cheer" : ""
             }`}
           >
-            <div className="grid grid-cols-6 md:grid-cols-12 gap-gutter-xs md:gap-gutter-sm items-center">
-              {CROWD_SLOTS.map((slot) => (
-                <div
-                  key={slot.id}
-                  className={`${
-                    slot.desktopOnly ? "hidden md:flex" : "flex"
-                  } h-5 md:h-6 bg-wine-black border border-mortar-light mx-auto w-5 md:w-6 items-end justify-center overflow-hidden`}
+            <svg
+              viewBox="0 0 1000 250"
+              className="w-full h-auto block"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="travertineCurveD"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
                 >
-                  <svg
-                    ref={(el) => {
-                      crowdFigureRefs.current[slot.id] = el;
-                    }}
-                    className="crowd-figure w-3.5 h-3.5 md:w-4 md:h-4"
-                    viewBox="0 0 16 16"
-                    aria-hidden="true"
-                  >
-                    <circle cx="8" cy="5" r="2.5" fill={slot.headFill} />
-                    <path d="M3 16 C3 10 13 10 13 16 Z" fill={slot.bodyFill} />
-                  </svg>
-                </div>
-              ))}
-            </div>
-          </div>
+                  <stop offset="0%" stopColor="#9e8d6c" />
+                  <stop offset="22%" stopColor="#d8c8a6" />
+                  <stop offset="42%" stopColor="#c6b490" />
+                  <stop offset="72%" stopColor="#b59d79" />
+                  <stop offset="100%" stopColor="#877355" />
+                </linearGradient>
+                <linearGradient
+                  id="innerRingToneD"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#9b8266" />
+                  <stop offset="55%" stopColor="#b59877" />
+                  <stop offset="100%" stopColor="#7d674f" />
+                </linearGradient>
+                <linearGradient
+                  id="amberArchGlowD"
+                  x1="0%"
+                  y1="100%"
+                  x2="0%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#eb9949" />
+                  <stop offset="45%" stopColor="#8e4f00" />
+                  <stop offset="100%" stopColor="#1c1018" />
+                </linearGradient>
+                <mask id="skyArchesMaskD">
+                  <rect x="0" y="0" width="1000" height="250" fill="white" />
+                  <path
+                    d="M58 170 L58 142 A14 14 0 0 1 86 142 L86 164 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M114 156 L114 125 A16 16 0 0 1 146 125 L146 149 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M176 142 L176 108 A18 18 0 0 1 212 108 L212 135 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M244 129 L244 95 A18 18 0 0 1 280 95 L280 123 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M312 120 L312 88 A17 17 0 0 1 346 88 L346 117 Z"
+                    fill="black"
+                  />
+                  <rect x="640" y="114" width="14" height="16" fill="black" />
+                  <rect x="730" y="118" width="13" height="15" fill="black" />
+                  <rect x="815" y="126" width="11" height="14" fill="black" />
+                  <path
+                    d="M518 170 L518 140 A17 17 0 0 1 552 140 L552 170 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M680 170 L680 144 A15 15 0 0 1 710 144 L710 170 Z"
+                    fill="black"
+                  />
+                  <path
+                    d="M748 172 L748 147 A14 14 0 0 1 776 147 L776 172 Z"
+                    fill="black"
+                  />
+                </mask>
+              </defs>
 
-          {/* MIDDLE TIER: Decorative dark arches */}
-          <div className="build-middle-tier px-gutter-sm md:px-gutter-md pt-gutter-xs md:pt-gutter-sm pb-0 border-b-2 border-laurel-gold">
-            <div className="grid grid-cols-6 md:grid-cols-12 gap-gutter-xs md:gap-gutter-sm items-end">
-              {MIDDLE_ARCHES.map((arch) => (
-                <div
-                  key={arch.id}
-                  className={`${
-                    arch.desktopOnly ? "hidden md:block" : ""
-                  } h-9 md:h-12 arch-portal border-t border-x border-mortar-light`}
+              {/* RIGHT LOWER INNER RING */}
+              <g mask="url(#skyArchesMaskD)">
+                <path
+                  d="M405 112 Q670 92 972 152 L982 250 L405 250 Z"
+                  fill="url(#innerRingToneD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1.8"
                 />
-              ))}
-            </div>
+                <path
+                  d="M448 174 L448 144 A17 17 0 0 1 482 144 L482 174 Z"
+                  fill="url(#amberArchGlowD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M584 172 L584 143 A16 16 0 0 1 616 143 L616 172 Z"
+                  fill="url(#amberArchGlowD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M810 176 L810 152 A13 13 0 0 1 836 152 L836 176 Z"
+                  fill="url(#amberArchGlowD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M862 179 L862 156 A12 12 0 0 1 886 156 L886 179 Z"
+                  fill="url(#amberArchGlowD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M910 183 L910 162 A11 11 0 0 1 932 162 L932 183 Z"
+                  fill="url(#amberArchGlowD)"
+                  stroke="#d4a84b"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M405 136 Q675 118 974 170"
+                  fill="none"
+                  stroke="#d4a84b"
+                  strokeWidth="1.5"
+                />
+              </g>
+
+              {/* LEFT TALL OUTER WING (4-story curved wall with diagonal ruin break) */}
+              <g mask="url(#skyArchesMaskD)">
+                <path
+                  d="M36 126 Q175 26 334 14 L348 14 L362 42 L374 46 L390 92 L404 98 L424 166 L432 250 L18 250 Z"
+                  fill="url(#travertineCurveD)"
+                  stroke="#d4a84b"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M32 142 Q175 46 364 44"
+                  fill="none"
+                  stroke="#d4a84b"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M26 178 Q185 108 404 102"
+                  fill="none"
+                  stroke="#d4a84b"
+                  strokeWidth="2"
+                />
+                <rect
+                  x="86"
+                  y="102"
+                  width="12"
+                  height="14"
+                  fill="#1c1018"
+                  stroke="#837658"
+                  strokeWidth="1"
+                />
+                <rect
+                  x="148"
+                  y="76"
+                  width="14"
+                  height="16"
+                  fill="#1c1018"
+                  stroke="#837658"
+                  strokeWidth="1"
+                />
+                <rect
+                  x="216"
+                  y="55"
+                  width="15"
+                  height="17"
+                  fill="#1c1018"
+                  stroke="#837658"
+                  strokeWidth="1"
+                />
+                <rect
+                  x="286"
+                  y="42"
+                  width="14"
+                  height="16"
+                  fill="#1c1018"
+                  stroke="#837658"
+                  strokeWidth="1"
+                />
+              </g>
+
+              {/* Crowd figures in the intact attic windows */}
+              <g className="crowd-figure">
+                <circle cx="155" cy="84" r="2.2" fill="#d4a84b" />
+                <path d="M150 92 C150 87 160 87 160 92 Z" fill="#d8c8a6" />
+              </g>
+              <g className="crowd-figure">
+                <circle cx="223.5" cy="63" r="2.2" fill="#d8c8a6" />
+                <path d="M218 72 C218 67 229 67 229 72 Z" fill="#d4a84b" />
+              </g>
+              <g className="crowd-figure">
+                <circle cx="293" cy="50" r="2.2" fill="#d4a84b" />
+                <path d="M288 58 C288 53 298 53 298 58 Z" fill="#d8c8a6" />
+              </g>
+
+              {/* TIER 2 FULL SWEEPING ARCADE */}
+              <path
+                d="M18 250 L22 192 Q280 158 510 166 Q760 172 982 196 L988 250 Z"
+                fill="url(#travertineCurveD)"
+                stroke="#d4a84b"
+                strokeWidth="2"
+              />
+              <path
+                d="M21 198 Q280 165 510 172 Q760 178 983 202"
+                fill="none"
+                stroke="#d4a84b"
+                strokeWidth="1.8"
+              />
+
+              {/* Sweeping row of 12 amber-lit 2nd-story arches */}
+              <g stroke="#837658" strokeWidth="1.2">
+                <path
+                  d="M42 250 L42 218 A15 15 0 0 1 72 218 L72 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M108 250 L108 212 A17 17 0 0 1 142 212 L142 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M180 250 L180 206 A19 19 0 0 1 218 206 L218 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M258 250 L258 202 A20 20 0 0 1 298 202 L298 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M338 250 L338 199 A20 20 0 0 1 378 199 L378 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M418 250 L418 198 A20 20 0 0 1 458 198 L458 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M500 250 L500 198 A20 20 0 0 1 540 198 L540 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M582 250 L582 200 A19 19 0 0 1 620 200 L620 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M662 250 L662 203 A18 18 0 0 1 698 203 L698 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M740 250 L740 207 A17 17 0 0 1 774 207 L774 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M816 250 L816 212 A16 16 0 0 1 848 212 L848 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+                <path
+                  d="M890 250 L890 218 A15 15 0 0 1 920 218 L920 250 Z"
+                  fill="url(#amberArchGlowD)"
+                />
+              </g>
+            </svg>
           </div>
 
-          {/* BOTTOM TIER: 4 Project Gates with sliding wooden doors */}
-          <div className="build-bottom-tier px-gutter-sm md:px-gutter-lg pt-gutter-md md:pt-gutter-lg pb-0">
+          {/* TIER 1 (GROUND): 4 Project Gates with Roman Legionary guards */}
+          <div className="build-bottom-tier stone-masonry colosseum-curve-shade border-2 border-laurel-gold rounded-b-3xl overflow-hidden px-gutter-sm md:px-gutter-lg pt-gutter-md pb-0">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm md:gap-gutter-lg items-end">
               {PROJECTS.map((proj, idx) => {
                 const isSelected = !secretUnlocked && selectedIndex === idx;
@@ -298,7 +483,7 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
           </div>
 
           {/* Stone Plinth Base */}
-          <div className="build-plinth h-3 md:h-4 bg-stone-dark border-t-2 border-mortar-light" />
+          <div className="build-plinth h-4 bg-stone-dark border-x-2 border-b-2 border-laurel-gold mx-4 rounded-b-chisel" />
         </div>
 
         {/* ARENA PANEL */}
@@ -358,7 +543,10 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
           </p>
 
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
-            <div id="arena-tags" className="flex flex-wrap items-center gap-gutter-sm">
+            <div
+              id="arena-tags"
+              className="flex flex-wrap items-center gap-gutter-sm"
+            >
               {activeProject.tags.map((tag) => (
                 <span
                   key={tag}
@@ -416,6 +604,9 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
             </div>
           </div>
         </article>
+
+        {/* COLOSSEUM 3D INTERACTIVE VIEWER */}
+        <Colosseum3DViewer />
       </div>
     </section>
   );
