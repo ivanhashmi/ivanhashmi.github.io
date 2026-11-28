@@ -35,7 +35,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Yappi — Multilingual AI Language Learning Platform",
     desc: "Architected a multilingual AI tutor (Spanish, French, Italian) using React, Vite, and the Google Gemini API with 21+ roleplay personas, real-time grammar feedback, and spaced-repetition flashcards. Backed by a Vercel serverless proxy with multi-model rate-limit failover, Supabase PostgreSQL with RLS, Gemini Neural TTS (PCM-to-WAV), and Web Speech API voice practice.",
     tags: ["React", "Vite", "Gemini API", "Supabase", "Vercel", "Web Speech API"],
-    url: "https://github.com/ivanhashmi",
+    url: "http://yappi-tau.vercel.app/",
   },
   {
     gateNumber: "II",
@@ -53,12 +53,21 @@ export const PROJECTS: ProjectItem[] = [
     title: "RFID-Based Attendance System",
     desc: "Developed bare-metal C++ firmware for ESP8266 with an MFRC522 SPI driver for sub-1-second RFID scanning cycles, complete with GPIO pin mapping, power management, and asynchronous HTTP/API retry logic. Integrated with a Node.js + MongoDB backend and web-based administrative attendance dashboard.",
     tags: ["ESP8266", "MFRC522", "C/C++", "SPI", "Node.js", "MongoDB"],
-    url: "https://github.com/ivanhashmi",
+    url: "https://github.com/ivanhashmi/RFID_sensor_frontend",
+  },
+  {
+    gateNumber: "IV",
+    shortTitle: "Metatron",
+    gate: "Gate IV · macOS Desktop AI",
+    title: "Metatron — macOS Meeting & Coding Assistant Overlay",
+    desc: "A minimal, frameless always-on-top macOS overlay built with Electron, Deepgram (nova-3), Gemini, and Groq. Features dual-stream live audio transcription (microphone & system audio via AudioWorklet), multi-provider LLM switching with vision guards, and global keyboard shortcuts.",
+    tags: ["Electron", "JavaScript", "Deepgram", "Gemini", "Groq", "macOS"],
+    url: "https://github.com/ivanhashmi/Metatron",
   },
 ];
 
 export const HYPOGEUM_SECRET: Omit<ProjectItem, "gateNumber" | "shortTitle"> = {
-  gate: "Gate IV · Hypogeum (Secret)",
+  gate: "Gate V · Hypogeum (Secret)",
   title: "The Subterranean Workshop",
   desc: "Hidden beneath the sand of the arena: custom chiseled CSS animations, SVG masonry, and modular Next.js craftsmanship.",
   tags: ["Secret", "Easter Egg", "SVG Craft", "Next.js"],

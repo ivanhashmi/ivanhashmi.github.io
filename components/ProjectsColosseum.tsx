@@ -115,7 +115,7 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
     setSecretUnlocked(true);
     setVerdictStatus("");
     setArenaBounceKey((k) => k + 1);
-    showRomanToast("SECRET GATE IV: THE HYPOGEUM UNLOCKED", 2600);
+    showRomanToast("SECRET GATE V: THE HYPOGEUM UNLOCKED", 2600);
   };
 
   return (
@@ -192,9 +192,9 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
             </div>
           </div>
 
-          {/* BOTTOM TIER: 3 Grand Project Gates with sliding wooden doors */}
+          {/* BOTTOM TIER: 4 Project Gates with sliding wooden doors */}
           <div className="build-bottom-tier px-gutter-sm md:px-gutter-lg pt-gutter-md md:pt-gutter-lg pb-0">
-            <div className="grid grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-end">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm md:gap-gutter-lg items-end">
               {PROJECTS.map((proj, idx) => {
                 const isSelected = !secretUnlocked && selectedIndex === idx;
                 return (
