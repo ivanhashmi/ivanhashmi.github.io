@@ -226,7 +226,8 @@ export function HeroSection() {
           </h1>
 
           <p className="font-body text-body-md md:text-body-lg italic text-muted max-w-prose text-pretty">
-            Designer and developer. Every project below was laid stone by stone.
+            Electrical Engineering student building full-stack &amp; AI-powered
+            web applications and bridging software with ESP8266 IoT hardware.
           </p>
         </div>
 

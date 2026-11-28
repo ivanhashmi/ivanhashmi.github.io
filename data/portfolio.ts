@@ -12,7 +12,13 @@ export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
+  location?: string;
   summary: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export interface SocialLink {
@@ -24,62 +30,35 @@ export interface SocialLink {
 export const PROJECTS: ProjectItem[] = [
   {
     gateNumber: "I",
-    shortTitle: "Aqueduct",
-    gate: "Gate I · 2025",
-    title: "Aqueduct — Distributed Telemetry Engine",
-    desc: "A high-throughput event ingestion and stream-routing platform built to carry millions of real-time metrics across edge regions with zero packet loss.",
-    tags: ["Rust", "TypeScript", "ClickHouse", "WebSockets"],
-    url: "#projects",
+    shortTitle: "Yappi",
+    gate: "Gate I · AI & Full-Stack",
+    title: "Yappi — Multilingual AI Language Learning Platform",
+    desc: "Architected a multilingual AI tutor (Spanish, French, Italian) using React, Vite, and the Google Gemini API with 21+ roleplay personas, real-time grammar feedback, and spaced-repetition flashcards. Backed by a Vercel serverless proxy with multi-model rate-limit failover, Supabase PostgreSQL with RLS, Gemini Neural TTS (PCM-to-WAV), and Web Speech API voice practice.",
+    tags: ["React", "Vite", "Gemini API", "Supabase", "Vercel", "Web Speech API"],
+    url: "https://github.com/ivanhashmi",
   },
   {
     gateNumber: "II",
-    shortTitle: "Forum OS",
-    gate: "Gate II · 2024",
-    title: "Forum OS — Collaborative Design Canvas",
-    desc: "Multiplayer browser workspace with CRDT state synchronization, crisp vector rendering, and sub-frame keyboard navigation.",
-    tags: ["TypeScript", "React", "Canvas 2D", "Yjs"],
-    url: "#projects",
+    shortTitle: "Bright Land",
+    gate: "Gate II · Live Portal",
+    title: "Bright Land — Premium Full-Stack Real Estate Portal",
+    desc: "Engineered a dynamic variation engine managing multi-tier pricing structures and complex media sub-galleries with sub-100ms UI render times. Implemented optimized backend query pipelines using Mongoose regex, reducing search latency by 40% for case-insensitive operations.",
+    tags: ["Next.js", "React", "Tailwind CSS", "MongoDB", "Mongoose", "Vercel"],
+    url: "https://bright-land.vercel.app/",
   },
   {
     gateNumber: "III",
-    shortTitle: "Via Appia",
-    gate: "Gate III · 2023",
-    title: "Via Appia — Developer Route Profiler",
-    desc: "Zero-config edge latency tracer and bundle waterfall analyzer that maps every request hop from origin to browser.",
-    tags: ["Go", "Next.js", "SQLite", "Tailwind CSS"],
-    url: "#projects",
-  },
-  {
-    gateNumber: "IV",
-    shortTitle: "Pantheon",
-    gate: "Gate IV · 2022",
-    title: "Pantheon — Multi-Brand Token Compiler",
-    desc: "Automated design token pipeline translating YAML specifications into accessible CSS variables, Tailwind themes, and Figma kits.",
-    tags: ["Node.js", "Style Dictionary", "YAML", "WCAG AA"],
-    url: "#projects",
-  },
-  {
-    gateNumber: "V",
-    shortTitle: "Circus",
-    gate: "Gate V · 2021",
-    title: "Circus — Live Auction & Bidding Engine",
-    desc: "Fault-tolerant real-time bidding rooms supporting thousands of concurrent participants with optimistic UI reconciliation.",
-    tags: ["Elixir", "Phoenix", "PostgreSQL", "Redis"],
-    url: "#projects",
-  },
-  {
-    gateNumber: "VI",
-    shortTitle: "Tabularium",
-    gate: "Gate VI · 2020",
-    title: "Tabularium — Archival Document Search",
-    desc: "Full-text semantic archive and OCR indexing tool built for historians and municipal records collections.",
-    tags: ["Python", "FastAPI", "Meilisearch", "React"],
-    url: "#projects",
+    shortTitle: "RFID System",
+    gate: "Gate III · Embedded IoT",
+    title: "RFID-Based Attendance System",
+    desc: "Developed bare-metal C++ firmware for ESP8266 with an MFRC522 SPI driver for sub-1-second RFID scanning cycles, complete with GPIO pin mapping, power management, and asynchronous HTTP/API retry logic. Integrated with a Node.js + MongoDB backend and web-based administrative attendance dashboard.",
+    tags: ["ESP8266", "MFRC522", "C/C++", "SPI", "Node.js", "MongoDB"],
+    url: "https://github.com/ivanhashmi",
   },
 ];
 
 export const HYPOGEUM_SECRET: Omit<ProjectItem, "gateNumber" | "shortTitle"> = {
-  gate: "Gate VII · Hypogeum (Secret)",
+  gate: "Gate IV · Hypogeum (Secret)",
   title: "The Subterranean Workshop",
   desc: "Hidden beneath the sand of the arena: custom chiseled CSS animations, SVG masonry, and modular Next.js craftsmanship.",
   tags: ["Secret", "Easter Egg", "SVG Craft", "Next.js"],
@@ -88,32 +67,73 @@ export const HYPOGEUM_SECRET: Omit<ProjectItem, "gateNumber" | "shortTitle"> = {
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: "2023 — Present",
-    role: "Senior Software Engineer",
-    company: "Vespera Systems",
+    period: "June 2026 — August 2026",
+    role: "Software Development Intern",
+    company: "Kaksha Live",
+    location: "New Delhi, India",
     summary:
-      "Leading frontend architecture and real-time collaborative canvas tooling for distributed engineering teams.",
+      "Collaborated with senior engineers in an agile environment to design, develop, and deploy scalable software features, APIs, and bug fixes across the application lifecycle, while reviewing repository documentation and code structure for ongoing updates.",
   },
   {
-    period: "2021 — 2023",
-    role: "Full-Stack Web Developer",
-    company: "Aurelia Cloud",
+    period: "2023 — May 2027 (Ongoing)",
+    role: "B.Tech in Electrical Engineering",
+    company: "Jamia Millia Islamia",
+    location: "New Delhi, India",
     summary:
-      "Built customer-facing observability dashboards, GraphQL APIs, and design system primitives in TypeScript.",
+      "Pursuing Electrical Engineering while building full-stack AI web applications, REST APIs, and bare-metal C/C++ embedded IoT systems.",
   },
   {
-    period: "2019 — 2021",
-    role: "Frontend Engineer",
-    company: "Meridian Studio",
+    period: "May 2022",
+    role: "Senior Secondary School Certificate (89.6%)",
+    company: "Delhi Public School, Bokaro Steel City",
     summary:
-      "Crafted responsive editorial web applications and interactive data visualizations for cultural institutions.",
+      "Completed Senior Secondary education with a strong foundation in mathematics, physics, and computer fundamentals.",
   },
   {
-    period: "2017 — 2019",
-    role: "Junior Developer",
-    company: "Civic Digital",
-    summary:
-      "Developed accessible public-sector web portals and automated end-to-end testing pipelines.",
+    period: "2020",
+    role: "Secondary School Certificate (95%)",
+    company: "Delhi Public School, Bokaro Steel City",
+    summary: "Completed Secondary School education with 95% aggregate.",
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    category: "Web & AI",
+    items: [
+      "React",
+      "Next.js",
+      "Vite",
+      "Node.js",
+      "MongoDB",
+      "Supabase (PostgreSQL)",
+      "Tailwind CSS",
+      "Google Gemini API",
+      "REST APIs",
+    ],
+  },
+  {
+    category: "Embedded Systems",
+    items: [
+      "C/C++",
+      "Microcontroller Programming",
+      "Peripheral Integration",
+      "Driver Development",
+    ],
+  },
+  {
+    category: "Hardware & Integration",
+    items: [
+      "GPIO Programming",
+      "SPI Communication",
+      "Circuit Design",
+      "Component Datasheets",
+      "Power Regulation",
+    ],
+  },
+  {
+    category: "Tools & Practices",
+    items: ["Git / Version Control", "MATLAB", "Debugging", "Hardware Schematics"],
   },
 ];
 
@@ -128,8 +148,11 @@ export const LATIN_TRANSLATIONS = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "Email", href: "mailto:ivan@hashmi.dev", primary: true },
-  { label: "GitHub", href: "https://github.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "X / Twitter", href: "https://x.com" },
+  { label: "Email", href: "mailto:hashmiivan@gmail.com", primary: true },
+  { label: "GitHub", href: "https://github.com/ivanhashmi" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ivan-hashmi-81ab792b6",
+  },
+  { label: "+91 9113377155", href: "tel:+919113377155" },
 ];

@@ -16,9 +16,9 @@ const spectral = Spectral({
 });
 
 export const metadata: Metadata = {
-  title: "Ivan Hashmi — Software Engineer & Web Developer",
+  title: "Ivan Ahmad Hashmi — Software & Electrical Engineering Portfolio",
   description:
-    "Roman Colosseum themed developer portfolio of Ivan Hashmi. Every project laid stone by stone.",
+    "Portfolio of Ivan Ahmad Hashmi — Electrical Engineering student building full-stack AI web applications and ESP8266 IoT hardware systems.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

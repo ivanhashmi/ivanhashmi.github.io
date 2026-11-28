@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { LatinMarquee } from "@/components/LatinMarquee";
 import { LaurelCursor } from "@/components/LaurelCursor";
 import { ProjectsColosseum } from "@/components/ProjectsColosseum";
+import { SkillsSection } from "@/components/SkillsSection";
 import { StoneCurtain } from "@/components/StoneCurtain";
 import { showRomanToast, spawnLaurelRain } from "@/lib/romanEffects";
 
@@ -53,6 +54,7 @@ export function PortfolioPage() {
           <ProjectsColosseum triumphActive={triumphActive} />
           <LatinMarquee />
           <ExperienceTimeline />
+          <SkillsSection />
           <ContactSection />
         </main>
 

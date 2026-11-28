@@ -115,7 +115,7 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
     setSecretUnlocked(true);
     setVerdictStatus("");
     setArenaBounceKey((k) => k + 1);
-    showRomanToast("SECRET GATE VII: THE HYPOGEUM UNLOCKED", 2600);
+    showRomanToast("SECRET GATE IV: THE HYPOGEUM UNLOCKED", 2600);
   };
 
   return (
@@ -192,9 +192,9 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
             </div>
           </div>
 
-          {/* BOTTOM TIER: 6 Project Gates with sliding wooden doors */}
-          <div className="build-bottom-tier px-gutter-sm md:px-gutter-md pt-gutter-md md:pt-gutter-lg pb-0">
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-gutter-sm md:gap-gutter-md items-end">
+          {/* BOTTOM TIER: 3 Grand Project Gates with sliding wooden doors */}
+          <div className="build-bottom-tier px-gutter-sm md:px-gutter-lg pt-gutter-md md:pt-gutter-lg pb-0">
+            <div className="grid grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-end">
               {PROJECTS.map((proj, idx) => {
                 const isSelected = !secretUnlocked && selectedIndex === idx;
                 return (
@@ -252,6 +252,12 @@ export function ProjectsColosseum({ triumphActive }: ProjectsColosseumProps) {
             <a
               id="arena-link"
               href={activeProject.url}
+              target={activeProject.url.startsWith("http") ? "_blank" : undefined}
+              rel={
+                activeProject.url.startsWith("http")
+                  ? "noreferrer noopener"
+                  : undefined
+              }
               className="playful-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-imperial-purple uppercase border-b-2 border-imperial-purple pb-gutter-xs hover:text-wine-black hover:border-wine-black shrink-0 self-start"
             >
               <span>View the project</span>

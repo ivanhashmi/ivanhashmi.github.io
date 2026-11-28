@@ -48,7 +48,7 @@ export function ExperienceTimeline() {
       className="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section overflow-hidden"
     >
       <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-laurel-gold uppercase mb-gutter-xl">
-        Experience
+        Experience &amp; Education
       </h2>
 
       <div
@@ -80,6 +80,7 @@ export function ExperienceTimeline() {
               />
               <p className="font-label text-label-md text-laurel-gold uppercase mb-gutter-xs">
                 {item.period}
+                {item.location ? ` · ${item.location}` : ""}
               </p>
               <h3 className="font-title text-title-lg text-travertine-stone mb-gutter-xs">
                 {item.role} · {item.company}

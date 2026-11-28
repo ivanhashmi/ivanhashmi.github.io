@@ -40,13 +40,13 @@ export function ContactSection() {
         Send a messenger
       </h2>
       <p className="font-body text-body-md md:text-body-lg text-travertine-stone max-w-prose mb-gutter-lg text-pretty">
-        Open to senior engineering roles, architectural web builds, and select
-        collaborations. Dispatch a note directly to{" "}
+        Based in New Delhi, India. Open to software engineering roles, full-stack
+        AI builds, and embedded IoT collaborations. Dispatch a note directly to{" "}
         <a
-          href="mailto:ivan@hashmi.dev"
+          href="mailto:hashmiivan@gmail.com"
           className="text-laurel-gold border-b border-laurel-gold hover:text-torch-glow"
         >
-          ivan@hashmi.dev
+          hashmiivan@gmail.com
         </a>
         .
       </p>
