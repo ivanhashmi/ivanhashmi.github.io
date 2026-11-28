@@ -1,0 +1,595 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors */
+  --color-wine-black: #1c1018;
+  --color-imperial-purple: #4a1a3a;
+  --color-travertine-stone: #d8c8a6;
+  --color-laurel-gold: #d4a84b;
+  --color-burnt-orange: #d98a3c;
+  --color-primary: #d4a84b;
+  --color-on-primary: #1c1018;
+  --color-secondary: #4a1a3a;
+  --color-on-secondary: #f2e1be;
+  --color-surface: #1c1018;
+  --color-on-surface: #d8c8a6;
+  --color-surface-elevated: #241820;
+  --color-on-surface-elevated: #f2e1be;
+  --color-arena-sand: #d8c8a6;
+  --color-on-arena-sand: #1c1018;
+  --color-stone-mid: #b9aa89;
+  --color-stone-dark: #837658;
+  --color-mortar: #3a2c35;
+  --color-mortar-light: #9d8f70;
+  --color-torch-glow: #eb9949;
+  --color-muted: #baa6b1;
+  --color-outline: #977117;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-chisel: 2px;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Fonts */
+  --font-display: var(--font-cinzel), serif;
+  --font-headline: var(--font-cinzel), serif;
+  --font-title: var(--font-cinzel), serif;
+  --font-label: var(--font-cinzel), serif;
+  --font-body: var(--font-spectral), serif;
+
+  /* Typography Scale */
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 64px;
+  --text-display-xl--letter-spacing: 2px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 28px;
+  --text-display-xl-mobile--line-height: 34px;
+  --text-display-xl-mobile--letter-spacing: 1px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: 2px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: 2px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 22px;
+  --text-headline-lg-mobile--line-height: 28px;
+  --text-headline-lg-mobile--letter-spacing: 1.5px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 1.5px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 1.2px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 1.5px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 2px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 1.5px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 1.2px;
+  --text-label-sm--font-weight: 600;
+
+  /* Transitions */
+  --transition-duration-torch-glow: 200ms;
+  --transition-duration-panel-reveal: 250ms;
+  --ease-torch-glow: ease-out;
+  --ease-panel-reveal: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle dark relief shadow on the travertine hero inscription */
+.hero-relief {
+  text-shadow: 0 3px 0 #11090e, 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* Dusk sky gradient from imperial purple to burnt orange */
+.dusk-sky {
+  background: linear-gradient(180deg, #4a1a3a 0%, #7d363b 48%, #d98a3c 100%);
+}
+
+/* Slowly drifting hero dusk sky */
+.hero-sky {
+  background: linear-gradient(180deg, #1c1018 0%, #341329 52%, #4a1a3a 84%, #6a2a36 100%);
+  background-size: 100% 140%;
+  animation: skyDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes skyDrift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* Parallax clouds & gliding birds */
+.cloud-drift-slow {
+  animation: cloudDrift 34s ease-in-out infinite alternate;
+}
+.cloud-drift-fast {
+  animation: cloudDriftReverse 24s ease-in-out infinite alternate;
+}
+@keyframes cloudDrift {
+  0% { transform: translateX(-24px); }
+  100% { transform: translateX(36px); }
+}
+@keyframes cloudDriftReverse {
+  0% { transform: translateX(28px); }
+  100% { transform: translateX(-28px); }
+}
+
+.bird-glide {
+  animation: birdFly 22s linear infinite;
+}
+.bird-glide-delayed {
+  animation: birdFly 28s linear -9s infinite;
+}
+@keyframes birdFly {
+  0% { transform: translateX(-80px) translateY(6px); opacity: 0; }
+  10% { opacity: 0.75; }
+  50% { transform: translateX(520px) translateY(-10px); opacity: 0.85; }
+  90% { opacity: 0.75; }
+  100% { transform: translateX(1100px) translateY(4px); opacity: 0; }
+}
+
+/* Flickering torch flames */
+.torch-flame-outer {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameFlicker 0.9s ease-in-out infinite alternate;
+}
+.torch-flame-inner {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameFlickerInner 0.65s ease-in-out infinite alternate;
+}
+.torch-glow-aura {
+  animation: torchAura 1.4s ease-in-out infinite alternate;
+}
+@keyframes flameFlicker {
+  0% { transform: scaleY(0.94) scaleX(1.03) skewX(-2deg); }
+  50% { transform: scaleY(1.08) scaleX(0.95) skewX(2deg); }
+  100% { transform: scaleY(0.98) scaleX(1.04) skewX(-1deg); }
+}
+@keyframes flameFlickerInner {
+  0% { transform: scaleY(1.05) skewX(2deg); }
+  100% { transform: scaleY(0.88) skewX(-3deg); }
+}
+@keyframes torchAura {
+  0% { opacity: 0.45; transform: scale(0.96); }
+  100% { opacity: 0.8; transform: scale(1.08); }
+}
+
+/* Chiseled letter-by-letter stone drop */
+.chisel-letter {
+  display: inline-block;
+  animation: stoneDrop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes stoneDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.12);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-impact-shake {
+  animation: microShake 0.24s ease-out;
+}
+@keyframes microShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, 1px); }
+}
+
+/* Dust puff particle */
+.dust-puff {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(216, 200, 166, 0.55);
+  pointer-events: none;
+  animation: dustExpand 0.45s ease-out forwards;
+}
+@keyframes dustExpand {
+  0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(2.1); }
+}
+
+/* Graphic travertine stone surface with thin horizontal & vertical mortar lines */
+.stone-masonry {
+  background-color: #d8c8a6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(131, 118, 88, 0.28) 23px,
+      rgba(131, 118, 88, 0.28) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 47px,
+      rgba(131, 118, 88, 0.16) 47px,
+      rgba(131, 118, 88, 0.16) 48px
+    );
+}
+
+/* Subtle carved stone mortar texture for dark wine-black sections */
+.wine-masonry {
+  background-color: #1c1018;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 47px,
+      rgba(212, 168, 75, 0.05) 47px,
+      rgba(212, 168, 75, 0.05) 48px
+    );
+}
+
+/* Colosseum stone-by-stone scroll build animation */
+.colosseum-facade.is-building .build-plinth {
+  animation: brickRise 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+}
+.colosseum-facade.is-building .build-bottom-tier {
+  animation: brickRise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s both;
+}
+.colosseum-facade.is-building .build-middle-tier {
+  animation: brickRise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
+}
+.colosseum-facade.is-building .build-top-tier {
+  animation: brickRise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.68s both;
+}
+@keyframes brickRise {
+  0% { opacity: 0.2; transform: translateY(24px) scaleY(0.92); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* Semicircular Roman archway silhouette */
+.arch-portal {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  background: #1c1018;
+  transition: background 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+/* Heavy wooden gate inside each project arch */
+.wooden-gate {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #4a2518 0px,
+      #4a2518 14px,
+      #2f150d 14px,
+      #2f150d 16px
+    );
+  border-top: 3px solid #977117;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  transform: translateY(0%);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.wooden-gate::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 78%;
+  height: 5px;
+  background: #977117;
+  border-top: 1px solid #d4a84b;
+  border-bottom: 1px solid #1c1018;
+}
+
+.arch-gate-title {
+  background-color: rgba(28, 16, 24, 0.88);
+  padding: 2px 6px;
+}
+
+.arch-gate:hover .wooden-gate,
+.arch-gate[aria-pressed="true"] .wooden-gate,
+.arch-gate.is-triumph .wooden-gate {
+  transform: translateY(-86%);
+}
+
+/* Torchlight amber glow inside the archway perimeter */
+.arch-gate:hover .arch-portal,
+.arch-gate[aria-pressed="true"] .arch-portal,
+.arch-gate.is-triumph .arch-portal {
+  background: radial-gradient(circle at 50% 54%, #1c1018 0%, #2b1322 46%, #8e4f00 78%, #eb9949 100%);
+  box-shadow: inset 0 0 24px rgba(235, 153, 73, 0.85), 0 0 18px rgba(217, 138, 60, 0.45);
+  border-color: #d4a84b;
+}
+
+.arch-gate[aria-pressed="true"] .arch-keystone,
+.arch-gate.is-triumph .arch-keystone {
+  background-color: #d4a84b;
+  color: #1c1018;
+  border-color: #1c1018;
+  transform: scale(1.1);
+}
+
+.arch-gate:hover .arch-gate-title,
+.arch-gate[aria-pressed="true"] .arch-gate-title,
+.arch-gate.is-triumph .arch-gate-title {
+  color: #ffefd6;
+  text-shadow: 0 1px 4px rgba(28, 16, 24, 0.95);
+}
+
+/* Arena bounce on project switch */
+.arena-bounce {
+  animation: arenaPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes arenaPop {
+  0% { transform: scale(0.97) translateY(8px); }
+  60% { transform: scale(1.015) translateY(-3px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* Tiny silhouetted crowd figures in the top tier */
+.crowd-figure {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.crowd-cheer .crowd-figure {
+  animation: crowdJump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 4 alternate;
+}
+@keyframes crowdJump {
+  0% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(-6px) scaleY(1.12); }
+}
+
+/* Nav scroll-unroll gold underline */
+.nav-scroll-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-scroll-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #d4a84b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-scroll-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Playful button wobble & glow on hover */
+.playful-btn {
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease-out, background-color 0.2s ease-out;
+}
+.playful-btn:hover {
+  transform: translateY(-2px) rotate(-1.2deg);
+  box-shadow: 0 0 14px rgba(212, 168, 75, 0.45);
+}
+.playful-btn:active {
+  transform: scale(0.96);
+}
+
+/* Latin phrase marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Timeline scroll draw & alternating entry slides */
+.timeline-line-draw {
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-diamond {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.timeline-entry.is-visible .timeline-diamond {
+  transform: translateX(-50%) rotate(225deg) scale(1.15);
+}
+.timeline-entry.slide-left.is-visible {
+  animation: slideFromLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.timeline-entry.slide-right.is-visible {
+  animation: slideFromRight 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes slideFromLeft {
+  0% { opacity: 0.35; transform: translateX(-22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideFromRight {
+  0% { opacity: 0.35; transform: translateX(22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Page-load stone doors curtain */
+.stone-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  pointer-events: none;
+  perspective: 1200px;
+}
+.stone-door-left,
+.stone-door-right {
+  width: 50%;
+  height: 100%;
+  background-color: #241820;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(212, 168, 75, 0.14) 39px, rgba(212, 168, 75, 0.14) 40px);
+  border-color: #d4a84b;
+}
+.stone-door-left {
+  border-right: 2px solid #d4a84b;
+  transform-origin: left center;
+  animation: swingDoorLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+}
+.stone-door-right {
+  border-left: 2px solid #d4a84b;
+  transform-origin: right center;
+  animation: swingDoorRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+}
+@keyframes swingDoorLeft {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  80% { transform: rotateY(-88deg); opacity: 0.9; }
+  100% { transform: rotateY(-95deg); opacity: 0; visibility: hidden; }
+}
+@keyframes swingDoorRight {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  80% { transform: rotateY(88deg); opacity: 0.9; }
+  100% { transform: rotateY(95deg); opacity: 0; visibility: hidden; }
+}
+
+/* Custom gold laurel cursor & ember particles */
+.laurel-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.ember-particle,
+.laurel-particle,
+.confetti-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+}
+.ember-particle {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #eb9949;
+  box-shadow: 0 0 6px #d4a84b;
+  animation: emberFade 0.55s ease-out forwards;
+}
+@keyframes emberFade {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -180%) scale(0.2); }
+}
+
+/* Chariot easter egg */
+.chariot-runner {
+  position: fixed;
+  bottom: 24px;
+  left: -180px;
+  z-index: 9990;
+  pointer-events: none;
+  animation: chariotRace 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes chariotRace {
+  0% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(35vw) translateY(-4px); }
+  50% { transform: translateX(70vw) translateY(1px); }
+  75% { transform: translateX(105vw) translateY(-3px); }
+  100% { transform: translateX(140vw) translateY(0); }
+}
+
+/* Reduced motion: switch to simple fades and disable shake/particles */
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky,
+  .cloud-drift-slow,
+  .cloud-drift-fast,
+  .bird-glide,
+  .bird-glide-delayed,
+  .torch-flame-outer,
+  .torch-flame-inner,
+  .torch-glow-aura,
+  .marquee-track,
+  .crowd-cheer .crowd-figure {
+    animation: none !important;
+  }
+  .chisel-letter,
+  .colosseum-facade.is-building .build-plinth,
+  .colosseum-facade.is-building .build-bottom-tier,
+  .colosseum-facade.is-building .build-middle-tier,
+  .colosseum-facade.is-building .build-top-tier,
+  .timeline-entry.slide-left.is-visible,
+  .timeline-entry.slide-right.is-visible,
+  .arena-bounce {
+    animation: simpleFade 0.3s ease-out both !important;
+  }
+  @keyframes simpleFade {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  .stone-curtain,
+  .laurel-cursor,
+  .ember-particle {
+    display: none !important;
+  }
+}
